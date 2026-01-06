@@ -16,7 +16,7 @@
     *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
             * Example: LayerNorm
-        * If it is still too difficult, try Case 4.
+        * If it is still too difficult, try Case 5.
 
 **Case 4: Is target op data operation?**
 * DeepTools does not have a DDL for data operation but it still generates SDSC via dcg
