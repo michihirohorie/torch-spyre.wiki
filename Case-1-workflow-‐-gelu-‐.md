@@ -5,7 +5,7 @@ This page shows how to introduce a new op in torch-spyre. Note that currently [g
     * Also, [mean](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/summeanmaxexx2.ddl#L44) is in summeanmaxexx2.ddl.
 2. Check if target op is decomposed into sub ops. 
     * For example, gelu is decomposed and this is not what we want because we want to associate gelu op with gelu in DDL.
-    * In another example, mean is not decomposed.
+    * In contrast, mean is not decomposed. We can go to step 4.
 
 To check gelu case, write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
