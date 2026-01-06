@@ -40,8 +40,24 @@ class <lambda>(torch.nn.Module):
         return (mul_2,)
 ```
 
-3. Define a custom decomposition to suppress the default decomposition.
+3. Define a custom op and decomposition to suppress the default decomposition.
 
+Define a custom [gelu op](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py#L144-L154).
+```
+@torch.library.custom_op("spyre::gelu", mutates_args=(), device_types="spyre")
+def gelu(
+    input: torch.Tensor,
+    approximate: str = "none",
+) -> torch.Tensor:
+    pass
+
+
+@gelu.register_fake
+def _(input: torch.Tensor, approximate: str = "none"):
+    return input.new_empty(input.size())
+```
+
+Then, define [custom decomposition](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py#L60-L73). 
 ```
 orig_gelu = torch.nn.functional.gelu
 
