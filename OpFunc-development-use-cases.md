@@ -12,8 +12,8 @@
 **Case 3: Can target op be implemented using other DDLs?**
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
     * A. If default decomposition works, use it and try Case 1. 
-        Example: Softmax.
-    *  B. If no suitable decomposition exists or it doesn’t fit DDLs
+        * Example: Softmax.
+    *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
         * If it is still too difficult, try Case 4.
 
