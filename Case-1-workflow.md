@@ -1,6 +1,6 @@
 1. Find target op in existing DDLs
     * You can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl
-2. Check if gelu op is unexpectedly decomposed into sub ops.
+2. Check if gelu op is unexpectedly decomposed into sub ops. Note that currently gelu is supported in torch-spyre, so if you want to follow the procedures below, please revert commits related to gelu.
     * Gelu is decomposed into sub ops such as mul and erf in the fx graph.
 
 Write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
