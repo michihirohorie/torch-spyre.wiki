@@ -1,7 +1,7 @@
 **Case 1: Does target op match an existing DDL?**
 * If yes, you can just use the DDL in torch-spyre
     * Register the target op in torch-spyre
-        * Disable the default decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
+        * Disable the upstream decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
     * Example: gelu, mean
 
 **Case 2: Does target op not match an existing DDL, but can easily define one?**
@@ -11,7 +11,7 @@
 
 **Case 3: Can target op be implemented using other DDLs?**
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
-    * A. If default decomposition works, use it and try Case 1. 
+    * A. If upstream decomposition works, use it and try Case 1. 
         * Example: Softmax.
     *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
