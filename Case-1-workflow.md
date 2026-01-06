@@ -42,7 +42,7 @@ class <lambda>(torch.nn.Module):
 
 3. Define a custom op and decomposition to suppress the default decomposition.
 
-Define a custom [gelu op](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py#L144-L154).
+Define a custom [gelu op](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py#L144-L154) in customops.py.
 ```
 @torch.library.custom_op("spyre::gelu", mutates_args=(), device_types="spyre")
 def gelu(
@@ -57,7 +57,7 @@ def _(input: torch.Tensor, approximate: str = "none"):
     return input.new_empty(input.size())
 ```
 
-Then, define [custom decomposition](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py#L60-L73) as the monkey patch way to overwrite torch.nn.functional.gelu with torch.ops.spyre.gelu, which is defined as custom op.
+Then, define [custom decomposition](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py#L60-L73) in decompositions.py as the monkey patch way to overwrite torch.nn.functional.gelu with torch.ops.spyre.gelu, which is defined as custom op.
 ```
 orig_gelu = torch.nn.functional.gelu
 
