@@ -98,3 +98,32 @@ def lower_gelu(x, approximate="none"):
     pw.realize()
     return pw
 ```
+
+You can check the lowering result in ir_pre_fusion.txt in torch_compile_debug directory.
+
+```
+op0: SchedulerNode(ComputedBuffer)
+op0.writes = [MemoryDep('buf0', 1024*c0 + c1, {c0: 512, c1: 1024})]
+op0.unmet_dependencies = []
+op0.met_dependencies = [MemoryDep('arg0_1', 1024*c0 + c1, {c0: 512, c1: 1024})]
+op0.outputs = [
+    buf0: ComputedBuffer
+    buf0.layout = FixedLayout('spyre:0', torch.float16, size=[512, 1024], stride=[1024, 1])
+    buf0.users = [NodeUser(node=OUTPUT, can_inplace=False, is_weak=False)]
+]
+op0.group.device = spyre:0
+op0.group.iteration = (524288, 1)
+op0.sizes = ([512, 1024], [])
+arg0_1_layout = FixedLayout('spyre:0', torch.float16, size=[512, 1024], stride=[1024, 1])
+buf0_layout = FixedLayout('spyre:0', torch.float16, size=[512, 1024], stride=[1024, 1])
+class op0_loop_body:
+    var_ranges = {p0: 512, p1: 1024}
+    index0 = 1024*p0 + p1
+    def body(self, ops):
+        get_index = self.get_index('index0')
+        load = ops.load('arg0_1', get_index)
+        gelu = ops.gelu(load)
+        get_index_1 = self.get_index('index0')
+        store = ops.store('buf0', get_index_1, gelu, None)
+        return store
+```
