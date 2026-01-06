@@ -15,6 +15,7 @@
         * Example: Softmax.
     *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
+            * Example: LayerNorm
         * If it is still too difficult, try Case 4.
 
 **Case 4: CPU fallback**
