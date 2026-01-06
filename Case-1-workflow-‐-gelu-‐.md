@@ -1,4 +1,4 @@
-This page shows how to introduce gelu in torch-spyre. Note that currently [gelu is supported](https://github.com/torch-spyre/torch-spyre/pull/185) in torch-spyre, so if you want to follow the procedures below, please revert commits related to gelu.
+This page shows how to introduce gelu in torch-spyre. Note that currently [gelu is supported](https://github.com/torch-spyre/torch-spyre/pull/185) in torch-spyre, so if you want to reproduce the procedures below as your practice, please revert commits related to gelu.
 
 1. Find target op in existing DDLs
     * You can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl
