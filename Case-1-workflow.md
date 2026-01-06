@@ -23,8 +23,7 @@ Run gelu.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
 ```
 TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
-
-Gelu is unexpectedly decompsed. We want to have a gelu op here so that we can associate with a gelu in the DDL.
+You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it turn out that gelu is unexpectedly decompsed. We want to have a gelu op here so that we can associate with a gelu in the DDL.
 ```
 class <lambda>(torch.nn.Module):
     def forward(self, arg0_1: "f16[512, 1024]"):
