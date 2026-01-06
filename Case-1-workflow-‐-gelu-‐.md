@@ -42,4 +42,20 @@ class <lambda>(torch.nn.Module):
 
 3. Define a custom decomposition to suppress the default decomposition.
 
+```
+orig_gelu = torch.nn.functional.gelu
+
+def spyre_gelu(
+    input: torch.Tensor,
+    approximate: str = "none",
+) -> torch.Tensor:
+    if input.device.type == "spyre":
+        return torch.ops.spyre.gelu(input, approximate)
+    else:
+        return orig_gelu(input, approximate=approximate)
+
+
+torch.nn.functional.gelu = spyre_gelu
+```
+
 4. Define a lowering.
