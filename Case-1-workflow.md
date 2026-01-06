@@ -1,0 +1,1 @@
+* Check the upstream decomposition unexpectedly decomposes target op into sub ops.
