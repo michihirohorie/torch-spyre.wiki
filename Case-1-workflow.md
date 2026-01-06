@@ -34,3 +34,6 @@ class <lambda>(torch.nn.Module):
         mul_2: "f16[512, 1024]" = torch.ops.aten.mul.Tensor(mul, add);  mul = add = None
         return (mul_2,)
 ```
+
+3. Define a custom decomposition to suppress the default decomposition.
+
