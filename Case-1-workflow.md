@@ -3,7 +3,7 @@
 2. Check if gelu op is unexpectedly decomposed into sub ops.
     * Gelu is decomposed into sub ops such as mul and erf in the fx graph.
 
-Write [gele.py](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py) code:
+Write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
 import torch
 
