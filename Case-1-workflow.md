@@ -17,7 +17,6 @@ x_device = x.to(DEVICE)
 compiled = torch.compile(lambda a: F.gelu(a))
 compiled_result = compiled(x_device).cpu()
     :
-
 ```
 
 ```
