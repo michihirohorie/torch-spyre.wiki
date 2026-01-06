@@ -42,3 +42,4 @@ class <lambda>(torch.nn.Module):
 
 3. Define a custom decomposition to suppress the default decomposition.
 
+4. Define a lowering.
