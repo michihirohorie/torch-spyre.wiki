@@ -57,7 +57,7 @@ def _(input: torch.Tensor, approximate: str = "none"):
     return input.new_empty(input.size())
 ```
 
-Then, define [custom decomposition](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py#L60-L73). 
+Then, define [custom decomposition](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/decompositions.py#L60-L73) as the monkey patch way to overwrite torch.nn.functional.gelu with torch.ops.spyre.gelu, which is defined as custom op.
 ```
 orig_gelu = torch.nn.functional.gelu
 
