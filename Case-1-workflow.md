@@ -3,7 +3,7 @@
 2. Check if gelu op is unexpectedly decomposed into sub ops.
     * Gelu is decomposed into sub ops such as mul and erf in the fx graph.
 
-Write [gelu sample](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py) code:
+Write [gele.py](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py) code:
 ```
 import torch
 
@@ -17,6 +17,11 @@ x_device = x.to(DEVICE)
 compiled = torch.compile(lambda a: F.gelu(a))
 compiled_result = compiled(x_device).cpu()
     :
+```
+
+Run gelu.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
+```
+TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
 
 Gelu is unexpectedly decompsed. We want to have a gelu op here so that we can associate with a gelu in the DDL.
