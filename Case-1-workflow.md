@@ -1,7 +1,6 @@
 1. Find target op in existing DDLs
     * You can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl
 2. Check if gelu op is unexpectedly decomposed into sub ops. **Note that currently gelu is supported in torch-spyre, so if you want to follow the procedures below, please revert commits related to gelu.**
-    * Gelu is decomposed into sub ops such as mul and erf in the fx graph.
 
 Write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
@@ -23,7 +22,7 @@ Run gelu.py with TORCH_COMPILE_DEBUG=1 to get a fx graph in log files.
 ```
 TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
-You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it turn out that gelu is unexpectedly decompsed. We want to have a gelu op here so that we can associate with a gelu in the DDL.
+You can find a fx_graph_readable.py in generated directory torch_compile_debug, and it shows that gelu is decompsed into mul, erf and add. This is not what we want. We want to have a single gelu op in fx graph so that we can associate it with a gelu in the DDL.
 ```
 class <lambda>(torch.nn.Module):
     def forward(self, arg0_1: "f16[512, 1024]"):
