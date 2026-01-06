@@ -12,18 +12,11 @@ import torch.nn.functional as F
 DEVICE = torch.device("spyre")
 torch.manual_seed(0xAFFE)
 
-# Create input tensor
 x = torch.rand(512, 1024, dtype=torch.float16)
-
-# Compute softplus on the cpu
-cpu_result = F.gelu(x)
-
-# Send input tensor to device
 x_device = x.to(DEVICE)
-
-# Compute on the device in compiled mode and get the result back to the host
 compiled = torch.compile(lambda a: F.gelu(a))
 compiled_result = compiled(x_device).cpu()
+    :
 
 ```
 
