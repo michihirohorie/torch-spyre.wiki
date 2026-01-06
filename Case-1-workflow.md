@@ -1,6 +1,6 @@
-* Find target op in existing DDLs
+1. Find target op in existing DDLs
     * You can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl
-* Check if the upstream decomposition unexpectedly decomposes target op into sub ops.
+2. Check if the upstream decomposition unexpectedly decomposes target op into sub ops.
     * For example, gelu is decomposed into sub ops in the fx graph.
 
 ```
