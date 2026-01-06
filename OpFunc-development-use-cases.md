@@ -2,6 +2,7 @@
 * If yes, you can just use the DDL in torch-spyre
     * Register the target op in torch-spyre
         * Disable the upstream decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
+    * Case 1 workflow
     * Example: gelu, mean
 
 **Case 2: Does target op not match an existing DDL, but can easily define one?**
