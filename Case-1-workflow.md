@@ -5,7 +5,7 @@ This page shows how to introduce a new op in torch-spyre. Note that currently [g
     * Also, [mean](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/summeanmaxexx2.ddl#L44) is in summeanmaxexx2.ddl.
 2. Check if target op is decomposed into sub ops. 
     * For example, gelu is decomposed and this is not what we want because we want to associate gelu op with gelu in DDL.
-    * In contrast, mean is not decomposed. We can go to step 4.
+    * In contrast, mean is not decomposed. We can skip step 4.
 
 To check gelu case, write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
@@ -40,7 +40,12 @@ class <lambda>(torch.nn.Module):
         return (mul_2,)
 ```
 
-3. Define a custom op and decomposition to suppress the default decomposition
+3. Register an op
+
+Register [op func](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L129-L131) as a function in SpyreOpFuncs class.
+
+
+4. Define a custom op and decomposition to suppress the default decomposition
 
 Define a custom [gelu op](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py#L144-L154) in customops.py.
 ```
@@ -74,7 +79,7 @@ def spyre_gelu(
 torch.nn.functional.gelu = spyre_gelu
 ```
 
-4. Define a lowering
+5. Define a lowering
 
 [Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op in fx graph into Inductor IR.
 
