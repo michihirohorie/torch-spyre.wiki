@@ -17,8 +17,8 @@
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
         * If it is still too difficult, try Case 4.
 
-**Case 4:  CPU fallback**
-* If it turned out compiling the target op is difficult, you can define CPU fallback for the target op
+**Case 4: CPU fallback**
+* If it turned out compiling the target op is difficult, you can define CPU fallback
     * Define an eager CPU fallback in torch_spyre/fallbacks.py
 
 **Case 5: Is target op data operation?**
