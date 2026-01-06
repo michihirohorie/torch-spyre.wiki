@@ -2,12 +2,12 @@
 * If yes, you can just use the DDL in torch-spyre
     * Register the target op in torch-spyre
         * Disable the default decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
-    * Example: gelu
+    * Example: gelu, mean
 
 **Case 2: Does target op not match an existing DDL, but can easily define one?**
 * If yes, you can first try to define a new DDL in DeepTools
     * Define a DDL in DeepTools, then try Case 1.
-    * Example: mean
+    * Example: ne
 
 **Case 3: Can target op be implemented using other DDLs?**
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
