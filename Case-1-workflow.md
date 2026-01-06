@@ -44,6 +44,11 @@ class <lambda>(torch.nn.Module):
 
 Register [op func](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/spyre_kernel.py#L129-L131) as a function in SpyreOpFuncs class.
 
+```
+    @staticmethod
+    def gelu(x):
+        return PointwiseOp("gelu", [x])
+```
 
 4. Define a custom op and decomposition to suppress the default decomposition
 
