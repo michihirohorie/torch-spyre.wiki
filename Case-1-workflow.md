@@ -40,7 +40,7 @@ class <lambda>(torch.nn.Module):
         return (mul_2,)
 ```
 
-3. Define a custom op and decomposition to suppress the default decomposition.
+3. Define a custom op and decomposition to suppress the default decomposition
 
 Define a custom [gelu op](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/customops.py#L144-L154) in customops.py.
 ```
@@ -74,9 +74,27 @@ def spyre_gelu(
 torch.nn.functional.gelu = spyre_gelu
 ```
 
-4. Define a lowering.
+4. Define a lowering
 
-Defining lowering describes how to lower each op in fx graph into Inductor IR.
+[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op in fx graph into Inductor IR.
+
 ```
+lowering.register_op_dtype_propagation_rules(
+    "gelu", lowering.ELEMENTWISE_TYPE_PROMOTION_KIND.DEFAULT, None
+)
 
+@lowering.register_lowering(torch.ops.spyre.gelu)
+def lower_gelu(x, approximate="none"):
+    pw = Pointwise.create(
+        device=x.get_device(),
+        dtype=x.get_dtype(),
+        inner_fn=lambda index: lowering.ops_wrapper(torch.ops.spyre.gelu.__name__)(
+            x.make_loader()(index)
+        ),
+        ranges=x.get_size(),
+        origin_node=x.get_origin_node(),
+        traceback=x.get_traceback(),
+    )
+    pw.realize()
+    return pw
 ```
