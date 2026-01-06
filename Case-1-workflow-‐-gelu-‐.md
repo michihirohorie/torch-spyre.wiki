@@ -2,7 +2,8 @@ This page shows how to introduce a new op in torch-spyre. Note that currently [g
 
 1. Find target op in existing DDLs
     * For example, you can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl
-2. Check if gelu op is decomposed into sub ops. If gelu is decomposed, it is not what we want because we want to associate gelu op with gelu in DDL.
+2. Check if target op is decomposed into sub ops. 
+    * For example, if gelu is decomposed, it is not what we want because we want to associate gelu op with gelu in DDL.
 
 Write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
