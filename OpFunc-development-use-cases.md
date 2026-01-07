@@ -15,7 +15,7 @@
         * [Example - softmax](https://github.com/michihirohorie/torch-spyre/wiki/Case-3-softmax)
     *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
-            * Example: LayerNorm
+            * [Example - layernorm](https://github.com/michihirohorie/torch-spyre/wiki/Case-3-layernorm)
         * If it is still too difficult, try Case 5.
 
 ## Case 4: Target op handles data operation
