@@ -127,6 +127,12 @@ def lower_gelu(x, approximate="none"):
 
 You can check the lowering result in ir_pre_fusion.txt in torch_compile_debug directory.
 
+Run
+```
+TORCH_COMPILE_DEBUG=1 python gelu.py
+```
+
+Check ir_pre_fusion.txt.
 ```
 op0: SchedulerNode(ComputedBuffer)
 op0.writes = [MemoryDep('buf0', 1024*c0 + c1, {c0: 512, c1: 1024})]
