@@ -7,7 +7,7 @@
     * Mul is not decomposed anymore. In such a case, we can just go step 3 and done!
         * Note that currently [gelu](https://github.com/torch-spyre/torch-spyre/pull/185), [mean](https://github.com/torch-spyre/torch-spyre/pull/109), and mul are already supported in torch-spyre, so if you want to reproduce the procedures below as your practice, you need to disable them in torch-spyre.
 
-To check gelu case, write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
+To check gelu case, write gelu.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
 ```
 import torch
 
