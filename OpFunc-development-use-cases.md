@@ -18,12 +18,12 @@
             * Example: LayerNorm
         * If it is still too difficult, try Case 5.
 
-**Case 4: Is target op data operation?**
+## Case 4: Is target op data operation?**
 * DeepTools does not have a DDL for data operation but it still generates SDSC via dcg
 * First try to run DeepTools and find the generated SDSCs
 * Next step is to try to …
 
 
-**Case 5: CPU fallback**
+## Case 5: CPU fallback**
 * If it turned out compiling the target op is difficult, you can define CPU fallback (1. sin, cos, arange, new_ones,  2. full->fill->cpu fallback)
     * Define an eager CPU fallback in torch_spyre/fallbacks.py
