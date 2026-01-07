@@ -12,7 +12,7 @@
 ## Case 3: Target op can be implemented using other DDLs
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
     * A. If upstream decomposition works, use it and try Case 1. 
-        * Example: [Softmax](https://github.com/michihirohorie/torch-spyre/wiki/Case-3-softmax)
+        * [Example - softmax](https://github.com/michihirohorie/torch-spyre/wiki/Case-3-softmax)
     *  B. If no suitable decomposition exists or it does not fit DDLs
         * Try to define a custom decomposition to align custom sub-op decomposition with DDL
             * Example: LayerNorm
