@@ -1,4 +1,4 @@
-You can learn about the case 1 workflows through the examples of gelu, mean, and mul ops.
+You can learn about the case 1 workflow through the examples of gelu, mean, and mul ops.
 
 1. Find target op in existing DDLs
     * For example, you can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl. 
