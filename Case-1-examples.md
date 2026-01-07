@@ -163,4 +163,4 @@ class op0_loop_body:
         return store
 ```
 
-You can find the lowering of mean [here](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L201-L214).
+For the lowering of mean, please check [this](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L201-L214) and try to check the lowering result.
