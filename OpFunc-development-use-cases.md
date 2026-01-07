@@ -1,4 +1,4 @@
-##**Case 1: Does target op match an existing DDL?**
+## Case 1: Does target op match an existing DDL?
 * If yes, you can just use the DDL in torch-spyre
     * Register the target op in torch-spyre
         * Disable the upstream decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
