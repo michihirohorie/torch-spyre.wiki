@@ -4,12 +4,12 @@
         * Disable the upstream decomposition (with monkey patch) if the op is decomposed into multiple ops in the generated fx graph
     * [Case 1 examples](https://github.com/michihirohorie/torch-spyre/wiki/Case-1-examples)
 
-## Case 2: Does target op not match an existing DDL, but can easily define one?**
+## Case 2: Does target op not match an existing DDL, but can easily define one?
 * If yes, you can first try to define a new DDL in DeepTools
     * Define a DDL in DeepTools, then try Case 1.
     * [Case 2 examples]()
 
-## Case 3: Can target op be implemented using other DDLs?**
+## Case 3: Can target op be implemented using other DDLs?
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
     * A. If upstream decomposition works, use it and try Case 1. 
         * Example: Softmax.
@@ -18,12 +18,12 @@
             * Example: LayerNorm
         * If it is still too difficult, try Case 5.
 
-## Case 4: Is target op data operation?**
+## Case 4: Is target op data operation?
 * DeepTools does not have a DDL for data operation but it still generates SDSC via dcg
 * First try to run DeepTools and find the generated SDSCs
 * Next step is to try to …
 
 
-## Case 5: CPU fallback**
+## Case 5: CPU fallback
 * If it turned out compiling the target op is difficult, you can define CPU fallback (1. sin, cos, arange, new_ones,  2. full->fill->cpu fallback)
     * Define an eager CPU fallback in torch_spyre/fallbacks.py
