@@ -4,7 +4,7 @@
 2. Check if target op is decomposed into sub ops. 
     * For example, gelu is decomposed and this is not what we want because we want to associate gelu op with gelu in DDL.
     * In contrast, mean is not decomposed. We can skip step 4.
-    * Mul is not decomposed anymore. In such cases, we can just go step 3 and done!
+    * Mul is not decomposed anymore. In such a case, we can just go step 3 and done!
         * Note that currently [gelu](https://github.com/torch-spyre/torch-spyre/pull/185), [mean](https://github.com/torch-spyre/torch-spyre/pull/109), and mul are already supported in torch-spyre, so if you want to reproduce the procedures below as your practice, you need to disable them in torch-spyre.
 
 To check gelu case, write gele.py like [this](https://github.com/torch-spyre/torch-spyre/blob/main/examples/gelu.py):
