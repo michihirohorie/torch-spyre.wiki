@@ -91,7 +91,7 @@ Run
 TORCH_COMPILE_DEBUG=1 python gelu.py
 ```
 
-Check fx_graph_readable.py in torch_compile_debug directory.
+Check fx_graph_readable.py in torch_compile_debug directory. You can find a custom op torch.ops.spyre.gelu is used as expected.
 ```
 class <lambda>(torch.nn.Module):
     def forward(self, arg0_1: "f16[512, 1024]"):
@@ -102,7 +102,7 @@ class <lambda>(torch.nn.Module):
 
 5. Define a lowering
 
-[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op in fx graph into Inductor IR.
+[Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op in fx graph into Inductor IR. Following is an example of lowering for torch.ops.spyre.gelu.
 
 ```
 lowering.register_op_dtype_propagation_rules(
