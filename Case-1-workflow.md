@@ -84,6 +84,22 @@ def spyre_gelu(
 torch.nn.functional.gelu = spyre_gelu
 ```
 
+You can confirm gelu is not decomposed to see fx_graph_readable.py. 
+
+Run
+```
+TORCH_COMPILE_DEBUG=1 python gelu.py
+```
+
+Check fx_graph_readable.py in torch_compile_debug directory.
+```
+class <lambda>(torch.nn.Module):
+    def forward(self, arg0_1: "f16[512, 1024]"):
+         # File: /home/horie/dt-inductor/torch-spyre/torch_spyre/_inductor/decompositions.py:68 in spyre_gelu, code: return torch.ops.spyre.gelu(input, approximate)
+        gelu: "f16[512, 1024]" = torch.ops.spyre.gelu.default(arg0_1);  arg0_1 = None
+        return (gelu,)
+```
+
 5. Define a lowering
 
 [Lowering](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L217-L235) describes how to lower each op in fx graph into Inductor IR.
