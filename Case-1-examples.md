@@ -1,6 +1,7 @@
 1. Find target op in existing DDLs
     * For example, you can find DeepTools supports [gelu](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/unary_parallel.ddl#L17) in unary_parallel.ddl. 
     * Also, [mean](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/summeanmaxexx2.ddl#L44) is in summeanmaxexx2.ddl.
+    * [Mul](https://github.ibm.com/ai-chip-toolchain/deeptools/blob/master/ddc/ddl_templates/broadcast_ops.ddl#L19) is in broadcast_ops.ddl.
 2. Check if target op is decomposed into sub ops. 
     * For example, gelu is decomposed and this is not what we want because we want to associate gelu op with gelu in DDL.
     * In contrast, mean is not decomposed. We can skip step 4.
