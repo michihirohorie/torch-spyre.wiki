@@ -9,7 +9,7 @@
     * Define a DDL in DeepTools, then try Case 1.
     * [Examples - equal, notequal](https://github.com/michihirohorie/torch-spyre/wiki/Case-2-examples)
 
-## Case 3: Target op can be implemented using other DDLs
+## Case 3: Target op can be implemented using multiple DDLs
 * Goal is to maximize the reuse of existing DDLs. So, check if sub-ops in the FX graph match any DDL. 
     * A. If upstream decomposition works, use it and try Case 1. 
         * [Example - softmax](https://github.com/michihirohorie/torch-spyre/wiki/Case-3-softmax)
