@@ -162,3 +162,5 @@ class op0_loop_body:
         store = ops.store('buf0', get_index_1, gelu, None)
         return store
 ```
+
+You can find the lowering of mean [here](https://github.com/torch-spyre/torch-spyre/blob/main/torch_spyre/_inductor/lowering.py#L201-L214).
